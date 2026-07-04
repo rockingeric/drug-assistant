@@ -8,9 +8,12 @@
       padding: 40px 16px; color: #222; min-height: 100vh; box-sizing: border-box;
       display: flex; flex-direction: column; }
     h1 { font-size: 1.5rem; }
-    textarea { width: 100%; box-sizing: border-box; padding: 8px; font: inherit; }
-    button { margin-top: 8px; padding: 8px 16px; font: inherit; cursor: pointer; }
-    button:disabled { cursor: default; opacity: 0.6; }
+    #search { display: flex; }
+    #search input { flex: 1; padding: 8px 12px; font: inherit;
+      border: 1px solid #aaa; border-right: none; border-radius: 6px 0 0 6px; }
+    #search button { padding: 8px 16px; font: inherit; cursor: pointer;
+      border: 1px solid #aaa; border-radius: 0 6px 6px 0; }
+    #search button:disabled { cursor: default; opacity: 0.6; }
     #result { margin-top: 24px; line-height: 1.5; }
     #result p { white-space: pre-wrap; }
     #result.refused { border-left: 4px solid #c0392b; padding-left: 12px; color: #7b241c; }
@@ -28,8 +31,10 @@
   <p>Ask about the drugs in the reference set (indications, dosage,
     contraindications, interactions, adverse effects). Answers cite the
     source monograph section.</p>
-  <textarea id="question" rows="3" placeholder="e.g. Does Nulofen interact with warfarin?"></textarea>
-  <button id="go">Ask</button>
+  <form id="search">
+    <input id="question" type="search" placeholder="e.g. Does Nulofen interact with warfarin?">
+    <button id="go">Ask</button>
+  </form>
   <div id="result"></div>
 
   <footer>
@@ -48,7 +53,8 @@
     const md = (s) => esc(s)
       .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
 
-    btn.onclick = async () => {
+    document.getElementById("search").onsubmit = async (e) => {
+      e.preventDefault();
       const question = document.getElementById("question").value.trim();
       if (!question) return;
 
