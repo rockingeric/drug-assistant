@@ -49,8 +49,7 @@ def main():
         label = fetch_label(drug)
         parts = [f"# {drug.capitalize()}\n"]
         parts.append(
-            "<!-- Derived from the openFDA drug label API. "
-            "Educational use only. -->\n"
+            "<!-- Derived from the openFDA drug label API. Educational use only. -->\n"
         )
         missing = []
         for field, section in SECTIONS.items():

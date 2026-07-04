@@ -9,8 +9,6 @@ import asyncio
 from pathlib import Path
 
 import chromadb
-from dotenv import load_dotenv
-from pydantic import BaseModel
 from agents import (
     Agent,
     GuardrailFunctionOutput,
@@ -21,6 +19,8 @@ from agents import (
     input_guardrail,
     trace,
 )
+from dotenv import load_dotenv
+from pydantic import BaseModel
 
 load_dotenv(override=True)
 
@@ -29,9 +29,7 @@ try:
         path=str(Path(__file__).parent / "chroma_db")
     ).get_collection("drug_monographs")
 except Exception as e:
-    raise SystemExit(
-        f"Vector store not found ({e}). Run `uv run ingest.py` first."
-    )
+    raise SystemExit(f"Vector store not found ({e}). Run `uv run ingest.py` first.")
 
 
 class Citation(BaseModel):

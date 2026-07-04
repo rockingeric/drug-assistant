@@ -26,11 +26,15 @@ def parse_monograph(path):
         if not body:
             continue
         chunk_id = f"{path.stem}:{section.lower().replace(' ', '_')}"
-        yield chunk_id, f"{drug} — {section}\n\n{body}", {
-            "drug": drug,
-            "doc_id": path.stem,
-            "section": section,
-        }
+        yield (
+            chunk_id,
+            f"{drug} — {section}\n\n{body}",
+            {
+                "drug": drug,
+                "doc_id": path.stem,
+                "section": section,
+            },
+        )
 
 
 def main():
